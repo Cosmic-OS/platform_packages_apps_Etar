@@ -42,13 +42,17 @@ android_app {
         "Etar-Calendar_org.dmfs_lib-recur",
         "kotlin-stdlib",
         "kotlinx-coroutines-android",
+    ] + [
+        "cosmiclib",
     ],
 
     optimize: {
         proguard_flags_files: ["proguard-rules.pro"],
     },
 
-    sdk_version: "37",
+    // The colour picker of the phone needs it
+    sdk_version: "system_current",
+    target_sdk_version: "37",
 
     aaptflags: [
         // DO NOT EDIT THIS SECTION MANUALLY

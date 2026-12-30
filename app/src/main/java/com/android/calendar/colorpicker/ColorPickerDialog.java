@@ -18,6 +18,7 @@ package com.android.calendar.colorpicker;
 
 import android.app.Activity;
 import android.app.Dialog;
+import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -26,7 +27,7 @@ import android.widget.ProgressBar;
 import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.DialogFragment;
 
-import com.android.calendar.colorpicker.ColorPickerSwatch.OnColorSelectedListener;
+import app.cosmic.hue.ColourDialog;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import ws.xsoh.etar.R;
@@ -114,16 +115,20 @@ public class ColorPickerDialog extends DialogFragment implements OnColorSelected
         View view = LayoutInflater.from(getActivity()).inflate(R.layout.color_picker_dialog, null);
         mProgress = (ProgressBar) view.findViewById(android.R.id.progress);
         mPalette = (ColorPickerPalette) view.findViewById(R.id.color_picker);
-        mPalette.init(mSize, mColumns, this);
+        mPalette.init(this);
 
         if (mColors != null) {
             showPaletteView();
         }
 
-        mAlertDialog = new MaterialAlertDialogBuilder(activity)
+        final MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(activity)
             .setTitle(mTitleResId)
-            .setView(view)
-            .create();
+            .setView(view);
+        final Drawable glass = ColourDialog.glass(activity);
+        if (glass != null) {
+            builder.setBackground(glass);
+        }
+        mAlertDialog = builder.create();
 
         return mAlertDialog;
     }
@@ -142,8 +147,8 @@ public class ColorPickerDialog extends DialogFragment implements OnColorSelected
 
         if (color != mSelectedColor) {
             mSelectedColor = color;
-            // Redraw palette to show checkmark on newly selected color before dismissing.
-            mPalette.drawPalette(mColors, mSelectedColor);
+            // Redraw palette to show the newly selected color before dismissing.
+            refreshPalette();
         }
 
         dismiss();

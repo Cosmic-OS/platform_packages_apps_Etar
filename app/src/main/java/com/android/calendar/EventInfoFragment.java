@@ -125,7 +125,7 @@ import com.android.calendar.calendarcommon2.DateException;
 import com.android.calendar.calendarcommon2.Duration;
 import com.android.calendar.calendarcommon2.EventRecurrence;
 import com.android.calendar.calendarcommon2.Time;
-import com.android.calendar.colorpicker.ColorPickerSwatch.OnColorSelectedListener;
+import com.android.calendar.colorpicker.OnColorSelectedListener;
 import com.android.calendar.colorpicker.HsvColorComparator;
 
 import org.jetbrains.annotations.NotNull;

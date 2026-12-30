@@ -14,17 +14,16 @@
      limitations under the License.
 -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
-    android:layout_gravity="center"
-    android:gravity="center" >
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content" >
 
     <FrameLayout
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_gravity="center_horizontal"
-        android:gravity="center"
-        android:padding="28dp" >
+        android:paddingStart="20dp"
+        android:paddingTop="16dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="8dp" >
 
         <ProgressBar
             android:id="@android:id/progress"
@@ -36,10 +35,8 @@
 
         <com.android.calendar.colorpicker.ColorPickerPalette
             android:id="@+id/color_picker"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_gravity="center"
-            android:gravity="center"
             android:visibility="gone" />
     </FrameLayout>
 </ScrollView>

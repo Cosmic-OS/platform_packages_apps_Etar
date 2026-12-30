@@ -17,19 +17,19 @@
 package com.android.calendar.selectcalendars;
 
 import android.content.Context;
-import android.graphics.drawable.Drawable;
 import android.util.AttributeSet;
 import android.widget.QuickContactBadge;
 
 import com.android.calendar.CalendarColorPickerDialog;
-import com.android.calendar.colorpicker.ColorStateDrawable;
 
-import ws.xsoh.etar.R;
+import app.cosmic.hue.BallDrawable;
 
 /**
  * The color square used as an entry point to launching the {@link CalendarColorPickerDialog}.
  */
 public class CalendarColorSquare extends QuickContactBadge {
+
+    private static final int SIZE_DP = 28;
 
     public CalendarColorSquare(Context context, AttributeSet attrs) {
         super(context, attrs);
@@ -41,8 +41,8 @@ public class CalendarColorSquare extends QuickContactBadge {
 
     @Override
     public void setBackgroundColor(int color) {
-        Drawable[] colorDrawable = new Drawable[] {
-                getContext().getResources().getDrawable(R.drawable.calendar_color_square) };
-        setImageDrawable(new ColorStateDrawable(colorDrawable, color));
+        final float density = getContext().getResources().getDisplayMetrics().density;
+        final int size = Math.round(SIZE_DP * density);
+        setImageDrawable(new BallDrawable(color, density, size));
     }
 }

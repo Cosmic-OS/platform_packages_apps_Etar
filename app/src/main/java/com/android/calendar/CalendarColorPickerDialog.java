@@ -29,7 +29,7 @@ import android.provider.CalendarContract.Colors;
 import android.util.SparseIntArray;
 
 import com.android.calendar.colorpicker.ColorPickerDialog;
-import com.android.calendar.colorpicker.ColorPickerSwatch.OnColorSelectedListener;
+import com.android.calendar.colorpicker.OnColorSelectedListener;
 import com.android.calendar.colorpicker.HsvColorComparator;
 
 import java.util.ArrayList;
