@@ -26,6 +26,7 @@ import app.cosmic.pages.PageBook
 import app.cosmic.pages.PageLook
 import com.android.calendar.AllInOneActivity
 import com.google.android.material.floatingactionbutton.FloatingActionButton
+import com.google.android.material.shape.RelativeCornerSize
 import com.google.android.material.navigation.NavigationView
 import ws.xsoh.etar.R
 
@@ -109,6 +110,7 @@ object CalendarLook : PageBook {
             for (i in 0 until bar.childCount) (bar.getChildAt(i) as? TextView)?.typeface = PageLook.typeface(activity, dresser.theme)
         }
         val button = activity.findViewById<FloatingActionButton>(R.id.floating_action_button)
+        button.shapeAppearanceModel = button.shapeAppearanceModel.withCornerSize(RelativeCornerSize(0.5f))
         dresser.wear(button) {
             button.backgroundTintList = ColorStateList.valueOf(AppLook.accent(dresser))
             button.imageTintList = ColorStateList.valueOf(AppLook.onAccent(dresser))
@@ -116,7 +118,8 @@ object CalendarLook : PageBook {
         val drawer = activity.findViewById<NavigationView>(R.id.navigation_view)
         AppLook.glass(dresser, drawer, 30f, GlassKind.SHEET)
         dresser.wear(drawer) {
-            val inks = AppLook.choices(AppLook.cardAccent(dresser, drawer), AppLook.cardInk(drawer))
+            // What is chosen has the accent behind it already.
+            val inks = ColorStateList.valueOf(AppLook.cardInk(drawer))
             drawer.itemTextColor = inks
             drawer.itemIconTintList = inks
         }
