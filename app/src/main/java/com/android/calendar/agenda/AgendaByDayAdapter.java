@@ -27,6 +27,7 @@ import android.view.ViewGroup;
 import android.widget.BaseAdapter;
 import android.widget.TextView;
 
+import com.android.calendar.cosmic.CalendarLook;
 import com.android.calendar.theme.DynamicThemeKt;
 import com.android.calendar.Utils;
 import com.android.calendar.agenda.AgendaWindowAdapter.DayAdapterInfo;
@@ -235,12 +236,13 @@ public class AgendaByDayAdapter extends BaseAdapter {
             holder.dayView.setText(dayViewText);
             holder.dateView.setText(dateViewText);
 
+            if (!CalendarLook.strip(agendaDayView)) {
+                agendaDayView.setBackgroundColor(DynamicThemeKt.getColor(mContext, "agenda_day_background"));
+            }
             // Set the background of the view, it is grayed for day that are in the past and today
             if (row.mDay > mTodayJulianDay) {
-                agendaDayView.setBackgroundColor(DynamicThemeKt.getColor(mContext, "agenda_day_background"));
                 holder.grayed = false;
             } else {
-                agendaDayView.setBackgroundColor(DynamicThemeKt.getColor(mContext, "agenda_day_background"));
                 holder.grayed = true;
             }
             return agendaDayView;

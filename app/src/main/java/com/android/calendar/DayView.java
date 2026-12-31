@@ -80,6 +80,7 @@ import androidx.core.content.res.ResourcesCompat;
 
 import com.android.calendar.CalendarController.EventType;
 import com.android.calendar.CalendarController.ViewType;
+import com.android.calendar.cosmic.CalendarLook;
 import com.android.calendar.settings.GeneralPreferences;
 import com.android.calendar.calendarcommon2.Time;
 import com.android.calendar.theme.DynamicThemeKt;
@@ -765,6 +766,11 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
 
         mCurrentTimeLine = ResourcesCompat.getDrawable(mResources, R.drawable.timeline_indicator_holo_light, null);
         mCurrentTimeAnimateLine = ResourcesCompat.getDrawable(mResources, R.drawable.timeline_indicator_activated_holo_light, null);
+        Integer now = CalendarLook.now(context);
+        if (now != null) {
+            mCurrentTimeLine.mutate().setTint(now);
+            mCurrentTimeAnimateLine.mutate().setTint(now);
+        }
         mExpandAlldayDrawable = ResourcesCompat.getDrawable(mResources, R.drawable.ic_expand_holo_light, null);
         mCollapseAlldayDrawable = ResourcesCompat.getDrawable(mResources, R.drawable.ic_collapse_holo_light, null);
         mNewEventHintColor =  ResourcesCompat.getColor(mResources, R.color.new_event_hint_text_color, null);

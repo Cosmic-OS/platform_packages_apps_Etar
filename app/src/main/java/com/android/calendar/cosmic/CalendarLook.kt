@@ -40,10 +40,10 @@ object CalendarLook : PageBook {
     /** The colour called [name] on glass, or null if the app is to use its own, as its widgets do. */
     fun colour(context: Context, name: String?): Int? {
         val activity = generateSequence(context) { (it as? ContextWrapper)?.baseContext }.firstOrNull { it is Activity } as? Activity ?: return null
-        CosmicPages.of(activity) ?: return null
+        val dresser = CosmicPages.of(activity) ?: return null
         val theme = PageLook.theme(activity)
         val ink = PageLook.cardInk(activity)
-        val accent = theme.accent.toArgb()
+        val accent = AppLook.cardAccent(dresser, activity.window.decorView)
         return when (name) {
             "week_today", "today_highlight_color", "month_today_number", "mini_month_today_outline_color" -> accent
             "week_saturday", "week_sunday", "month_saturday", "month_sunday", "month_day_names_color" -> AppLook.faded(ink, 0.62f)
@@ -66,6 +66,24 @@ object CalendarLook : PageBook {
             else -> null
         }
     }
+
+    /** Puts the name of a day on a strip of glass, below which the rows go on. False if there is no theme. */
+    @JvmStatic
+    fun strip(view: View): Boolean {
+        val dresser = dresserOf(view.context) ?: return false
+        if (view.getTag(R.id.floating_action_button) == null) {
+            view.setTag(R.id.floating_action_button, true)
+            AppLook.glass(dresser, view, 16f)
+        }
+        return true
+    }
+
+    /** The colour of the line that shows what time it is, or null for the app's own. */
+    @JvmStatic
+    fun now(context: Context): Int? = colour(context, "week_today")
+
+    private fun dresserOf(context: Context): Dresser? =
+        (generateSequence(context) { (it as? ContextWrapper)?.baseContext }.firstOrNull { it is Activity } as? Activity)?.let(CosmicPages::of)
 
     override fun dress(activity: Activity, fragment: Fragment?, view: View, dresser: Dresser): Boolean {
         if (fragment == null) {
@@ -98,7 +116,7 @@ object CalendarLook : PageBook {
         val drawer = activity.findViewById<NavigationView>(R.id.navigation_view)
         AppLook.glass(dresser, drawer, 30f, GlassKind.SHEET)
         dresser.wear(drawer) {
-            val inks = AppLook.choices(AppLook.accent(dresser), AppLook.cardInk(drawer))
+            val inks = AppLook.choices(AppLook.cardAccent(dresser, drawer), AppLook.cardInk(drawer))
             drawer.itemTextColor = inks
             drawer.itemIconTintList = inks
         }
