@@ -1206,6 +1206,13 @@ public class AllInOneActivity extends AbstractCalendarActivity implements EventH
         }
     }
 
+    /** Tells the header of the theme what the bar has said so far. */
+    public void renewTitle() {
+        if (mCalendarToolbarHandler != null) {
+            mCalendarToolbarHandler.refresh(this);
+        }
+    }
+
     private void refreshActionbarTitle(long timeMillis) {
         if (mCalendarToolbarHandler != null) {
             mCalendarToolbarHandler.setTime(timeMillis);

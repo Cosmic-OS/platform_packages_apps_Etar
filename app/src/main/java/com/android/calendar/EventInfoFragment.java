@@ -105,6 +105,7 @@ import androidx.core.content.FileProvider;
 import androidx.fragment.app.DialogFragment;
 import androidx.fragment.app.FragmentManager;
 
+import com.android.calendar.cosmic.CalendarLook;
 import com.android.calendar.CalendarController.EventInfo;
 import com.android.calendar.CalendarController.EventType;
 import com.android.calendar.CalendarEventModel.Attendee;
@@ -1579,7 +1580,9 @@ public class EventInfoFragment extends DialogFragment implements OnCheckedChange
         String description = mEventCursor.getString(EVENT_INDEX_DESCRIPTION);
         String rRule = mEventCursor.getString(EVENT_INDEX_RRULE);
 
-        mHeadlines.setBackgroundColor(mCurrentColor);
+        if (!CalendarLook.headline(mHeadlines, mCurrentColor)) {
+            mHeadlines.setBackgroundColor(mCurrentColor);
+        }
 
         // What
         if (eventName != null) {
@@ -2411,7 +2414,9 @@ public class EventInfoFragment extends DialogFragment implements OnCheckedChange
     public void onColorSelected(int color) {
         mCurrentColor = color;
         mCurrentColorKey = mDisplayColorKeyMap.get(color);
-        mHeadlines.setBackgroundColor(color);
+        if (!CalendarLook.headline(mHeadlines, color)) {
+            mHeadlines.setBackgroundColor(color);
+        }
 
         updateAdaptiveTextAndIconColors();
 

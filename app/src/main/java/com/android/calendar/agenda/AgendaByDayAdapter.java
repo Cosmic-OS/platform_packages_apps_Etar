@@ -264,11 +264,15 @@ public class AgendaByDayAdapter extends BaseAdapter {
             // if event in the past or started already, un-bold the title and set the background
             if ((!allDay && row.mEventStartTimeMilli <= System.currentTimeMillis()) ||
                     (allDay && row.mDay <= mTodayJulianDay)) {
-                itemView.setBackgroundColor(DynamicThemeKt.getColor(mContext, "agenda_item_secondary"));
+                if (!CalendarLook.isWorn(mContext)) {
+                    itemView.setBackgroundColor(DynamicThemeKt.getColor(mContext, "agenda_item_secondary"));
+                }
                 title.setTypeface(Typeface.DEFAULT);
                 holder.grayed = true;
             } else {
-                itemView.setBackgroundColor(DynamicThemeKt.getColor(mContext, "agenda_item_primary"));
+                if (!CalendarLook.isWorn(mContext)) {
+                    itemView.setBackgroundColor(DynamicThemeKt.getColor(mContext, "agenda_item_primary"));
+                }
                 title.setTypeface(Typeface.DEFAULT_BOLD);
                 holder.grayed = false;
             }

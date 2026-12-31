@@ -44,6 +44,7 @@ import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityManager;
 
 
+import com.android.calendar.cosmic.CalendarLook;
 import com.android.calendar.Event;
 import com.android.calendar.LunarUtils;
 import com.android.calendar.Utils;
@@ -511,7 +512,8 @@ public class MonthWeekEventsView extends SimpleWeekView {
         }
         p.setColor(mDaySeparatorInnerColor);
         p.setStrokeWidth(mDaySeparatorInnerWidth);
-        canvas.drawLines(lines, 0, lines.length, p);
+        // On glass the weeks are lines, and the days have only room between them.
+        canvas.drawLines(lines, 0, CalendarLook.isWorn(getContext()) ? coordinatesPerLine : lines.length, p);
     }
 
     @Override
@@ -630,7 +632,11 @@ public class MonthWeekEventsView extends SimpleWeekView {
                 mMonthNumPaint.setColor(isFocusMonth ? mMonthNumColor : mMonthNumOtherColor);
             }
             x = computeDayLeftPosition(i - offset) - (mSidePaddingMonthNumber);
-            canvas.drawText(mDayNumbers[i], x, y, mMonthNumPaint);
+            if (LunarUtils.showLunar(getContext()) || !CalendarLook.dayOfMonth(getContext(), canvas,
+                    mDayNumbers[i], computeDayLeftPosition(i - offset - 1),
+                    computeDayLeftPosition(i - offset), mHasToday && todayIndex == i, mMonthNumPaint.getColor())) {
+                canvas.drawText(mDayNumbers[i], x, y, mMonthNumPaint);
+            }
             if (isBold) {
                 mMonthNumPaint.setFakeBoldText(isBold = false);
             }
@@ -1546,7 +1552,13 @@ public class MonthWeekEventsView extends SimpleWeekView {
             mEventSquarePaint.setColor(getRectangleColor());
             mEventSquarePaint.setAlpha(Utils.getEventStatusAlpha(mEvent.status,
                     mEventSquarePaint.getAlpha()));
-            canvas.drawRect(r, mEventSquarePaint);
+            if (r.width() < r.height() * 2 && CalendarLook.isWorn(mContext)) {
+                // Only a drop of its colour, before the text.
+                final float round = Math.min(r.width(), r.height()) / 2f;
+                canvas.drawRoundRect(r.left, r.top, r.right, r.bottom, round, round, mEventSquarePaint);
+            } else if (!CalendarLook.event(mContext, canvas, r, getRectangleColor(), mEventSquarePaint.getAlpha(), false, isAttendeeStatusInvited())) {
+                canvas.drawRect(r, mEventSquarePaint);
+            }
         }
 
         protected int getAvailableSpaceForText(int spanningDays) {

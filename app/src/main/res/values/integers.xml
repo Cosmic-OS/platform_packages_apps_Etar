@@ -34,4 +34,5 @@
     <!-- The time (in milliseconds) to scroll in or out the mini month and calendar controls -->
     <integer name="calendar_controls_animation_time">400</integer>
 
+    <item name="cosmic_calendar_header" type="id" />
 </resources>

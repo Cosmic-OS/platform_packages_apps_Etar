@@ -31,6 +31,7 @@ import android.widget.LinearLayout;
 import android.widget.ResourceCursorAdapter;
 import android.widget.TextView;
 
+import com.android.calendar.cosmic.CalendarLook;
 import com.android.calendar.ColorChipView;
 import com.android.calendar.theme.DynamicThemeKt;
 import com.android.calendar.Utils;
@@ -173,6 +174,7 @@ public class AgendaAdapter extends ResourceCursorAdapter {
         /* Calendar Color */
         int color = Utils.getDisplayColorFromColor(context, cursor.getInt(AgendaWindowAdapter.INDEX_COLOR));
         holder.colorChip.setColor(color);
+        CalendarLook.row(view, holder.colorChip, color);
 
         // What
         String titleString = cursor.getString(AgendaWindowAdapter.INDEX_TITLE);

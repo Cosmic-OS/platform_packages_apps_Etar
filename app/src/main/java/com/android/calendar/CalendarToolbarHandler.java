@@ -10,6 +10,8 @@ import androidx.appcompat.widget.Toolbar;
 
 import com.android.calendar.calendarcommon2.Time;
 
+import com.android.calendar.cosmic.CalendarLook;
+
 import java.util.Formatter;
 import java.util.Locale;
 
@@ -102,6 +104,8 @@ public class CalendarToolbarHandler {
                 mToolbar.setTitle(buildFullDate());
                 break;
         }
+        CalendarLook.title(mContext, mToolbar, mMilliTime, mTimeZone, mCurrentViewType,
+                mToolbar.getSubtitle());
     }
 
 

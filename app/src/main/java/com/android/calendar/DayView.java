@@ -701,6 +701,10 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
         EVENT_TEXT_LEFT_MARGIN = (int) mResources
                 .getDimension(R.dimen.event_text_horizontal_margin);
         EVENT_TEXT_RIGHT_MARGIN = EVENT_TEXT_LEFT_MARGIN;
+        if (CalendarLook.isWorn(context)) {
+            // Its colour is a stripe before the text.
+            EVENT_TEXT_LEFT_MARGIN += (int) (6 * mResources.getDisplayMetrics().density);
+        }
         EVENT_ALL_DAY_TEXT_LEFT_MARGIN = EVENT_TEXT_LEFT_MARGIN;
         EVENT_ALL_DAY_TEXT_RIGHT_MARGIN = EVENT_TEXT_LEFT_MARGIN;
 
@@ -2565,6 +2569,11 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
         int todayIndex = mTodayJulianDay - mFirstJulianDay;
         // Draw day of the month
         String dateNumStr = String.valueOf(dateNum);
+        if (mNumDays > 1 && !LunarUtils.showLunar(mContext) && CalendarLook.day(mContext, canvas,
+                dayStr, dateNumStr, computeDayLeftPosition(day), computeDayLeftPosition(day + 1),
+                DAY_HEADER_HEIGHT, todayIndex == day)) {
+            return;
+        }
         if (mNumDays > 1) {
             float y = -1;
             if (LunarUtils.showLunar(mContext)) {
@@ -3573,7 +3582,10 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
         p.setAlpha(Utils.getEventStatusAlpha(event.status, mEventsAlpha));
 
         // Draw the event rectangle
-        if (!event.drawAsAllday() && event.isDrawStaggered() && event.getColumn() > 0) {
+        final boolean isStaggered = !event.drawAsAllday() && event.isDrawStaggered() && event.getColumn() > 0;
+        if (CalendarLook.event(mContext, canvas, r, color, p.getAlpha(), isStaggered, p.getStyle() == Style.STROKE)) {
+            // It is a pane of glass.
+        } else if (!event.drawAsAllday() && event.isDrawStaggered() && event.getColumn() > 0) {
             canvas.save();
             if (canvas.clipRect(visibleLeft, visibleTop, visibleRight, visibleBot)) {
                 p.setShadowLayer(STAGGERED_EVENT_SHADOW_WIDTH, 0f, 0f, mStaggeredEventShadowColor);

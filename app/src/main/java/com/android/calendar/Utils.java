@@ -61,6 +61,7 @@ import androidx.appcompat.widget.SearchView;
 import androidx.core.content.ContextCompat;
 import androidx.core.graphics.ColorUtils;
 
+import com.android.calendar.cosmic.CalendarLook;
 import com.android.calendar.CalendarController.ViewType;
 import com.android.calendar.CalendarEventModel.ReminderEntry;
 import com.android.calendar.CalendarUtils.TimeZoneUtils;
@@ -1017,6 +1018,11 @@ public class Utils {
     }
 
     public static int getAdaptiveTextColor(Context context, int color, int eventColor) {
+        // Events are made of glass in the theme, and have the ink of that.
+        Integer ink = CalendarLook.inkOnEvent(context);
+        if (ink != null) {
+            return ink;
+        }
         if (Utils.getSharedPreference(context, GeneralPreferences.KEY_REAL_EVENT_COLORS, false)) {
             if (Utils.getBrightnessFromColor(eventColor) > BRIGHTNESS_THRESHOLD) {
                 color = ColorUtils.setAlphaComponent(Color.BLACK,
