@@ -3,4 +3,25 @@
 
     <color name="colorSecondaryContainer">#388d7f</color>
 
+    <color name="agenda_day_bar_background_color">#00000000</color>
+    <color name="agenda_past_present_separator_color">#66F6F4F2</color>
+    <color name="agenda_list_separator_color">#1FF6F4F2</color>
+    <color name="day_past_background_color">#00000000</color>
+    <color name="month_grid_lines">#1AF6F4F2</color>
+    <color name="calendar_grid_line_inner_vertical_color">#1AF6F4F2</color>
+    <color name="selection">@android:color/system_accent1_700</color>
+    <color name="agenda_selected_background_color">@android:color/system_accent1_700</color>
+    <!-- The colours of the phone, for dialogs and menus. -->
+    <color name="cosmic_surface">@android:color/system_surface_dark</color>
+    <color name="cosmic_on_surface">@android:color/system_on_surface_dark</color>
+    <color name="cosmic_on_surface_variant">@android:color/system_on_surface_variant_dark</color>
+    <color name="cosmic_surface_variant">@android:color/system_surface_variant_dark</color>
+    <color name="cosmic_surface_container_low">@android:color/system_surface_container_low_dark</color>
+    <color name="cosmic_surface_container">@android:color/system_surface_container_dark</color>
+    <color name="cosmic_surface_container_high">@android:color/system_surface_container_high_dark</color>
+    <color name="cosmic_surface_container_highest">@android:color/system_surface_container_highest_dark</color>
+    <color name="cosmic_on_primary">@android:color/system_on_primary_dark</color>
+    <color name="cosmic_on_secondary_container">@android:color/system_on_secondary_container_dark</color>
+    <color name="cosmic_outline">@android:color/system_outline_dark</color>
+    <color name="cosmic_outline_variant">@android:color/system_outline_variant_dark</color>
 </resources>

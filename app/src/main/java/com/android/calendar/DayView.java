@@ -3513,6 +3513,11 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
         setSelectedEvent(startEvent);
     }
 
+    private void drawRound(Canvas canvas, Rect r, Paint p) {
+        final float round = Math.min(8 * mScale, r.height() / 2f);
+        canvas.drawRoundRect(r.left, r.top, r.right, r.bottom, round, round, p);
+    }
+
     private void drawEventRect(Event event, Canvas canvas, Paint p, int visibleLeft, int visibleTop,
             int visibleRight, int visibleBot) {
         // Draw the Event Rect
@@ -3547,7 +3552,7 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
                 break;
         }
 
-        p.setAntiAlias(false);
+        p.setAntiAlias(true);
 
         int floorHalfStroke = (int) Math.floor(EVENT_RECT_STROKE_WIDTH / 2.0f);
         int ceilHalfStroke = (int) Math.ceil(EVENT_RECT_STROKE_WIDTH / 2.0f);
@@ -3566,12 +3571,12 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
             canvas.save();
             if (canvas.clipRect(visibleLeft, visibleTop, visibleRight, visibleBot)) {
                 p.setShadowLayer(STAGGERED_EVENT_SHADOW_WIDTH, 0f, 0f, mStaggeredEventShadowColor);
-                canvas.drawRect(r, p);
+                drawRound(canvas, r, p);
                 p.clearShadowLayer();
             }
             canvas.restore();
         } else {
-            canvas.drawRect(r, p);
+            drawRound(canvas, r, p);
         }
 
         // Restore paint settings
@@ -3596,7 +3601,7 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
 
             if (paintIt) {
                 p.setColor(color);
-                canvas.drawRect(r, p);
+                drawRound(canvas, r, p);
             }
             p.setAntiAlias(true);
         }

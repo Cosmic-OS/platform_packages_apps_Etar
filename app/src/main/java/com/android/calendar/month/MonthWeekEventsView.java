@@ -43,7 +43,6 @@ import android.view.MotionEvent;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityManager;
 
-import androidx.core.content.ContextCompat;
 
 import com.android.calendar.Event;
 import com.android.calendar.LunarUtils;
@@ -561,17 +560,13 @@ public class MonthWeekEventsView extends SimpleWeekView {
             canvas.drawRect(r, p);
         }
         if (mHasToday) {
-            int selectedColor = ContextCompat.getColor(mContext, DynamicThemeKt.getColorId(DynamicThemeKt.getPrimaryColor(mContext)));
-
-            if (Utils.getSharedPreference(mContext, "pref_theme", "light").equals("light")) {
-                p.setColor(selectedColor);
-                p.setAlpha(72);
-            } else {
-                p.setColor(mMonthBGTodayColor);
-            }
+            p.setColor(mMonthBGTodayColor);
             r.left = computeDayLeftPosition(mTodayIndex);
             r.right = computeDayLeftPosition(mTodayIndex + 1);
-            canvas.drawRect(r, p);
+            // Today stands on a small card.
+            final float density = getResources().getDisplayMetrics().density;
+            canvas.drawRoundRect(r.left + 2 * density, r.top + 2 * density, r.right - 2 * density,
+                    r.bottom - 2 * density, 12 * density, 12 * density, p);
         }
     }
 

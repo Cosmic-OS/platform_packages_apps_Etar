@@ -16,6 +16,7 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import com.android.calendar.Utils
+import com.android.calendar.cosmic.CalendarLook
 import com.android.calendar.theme.ThemeUtils.getSuffix
 import com.android.calendar.theme.ThemeUtils.isPureBlackModeEnabled
 import com.android.calendar.theme.model.Theme
@@ -143,6 +144,7 @@ fun getColorId(name: String): Int {
 }
 
 fun getColor(context: Context, id: String?): Int {
+    CalendarLook.colour(context, id)?.let { return it }
     val suffix = getSuffix(context)
     val res = context.resources
     // When aapt is called with --rename-manifest-package, the package name is changed for the

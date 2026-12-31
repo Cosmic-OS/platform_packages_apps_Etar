@@ -7,6 +7,18 @@
         <item name="colorAccent">@color/colorAccent</item>
         <item name="colorPrimary">@color/colorAccent</item>
         <item name="colorSecondaryContainer">@color/colorSecondaryContainer</item>
+        <item name="colorSurface">@color/cosmic_surface</item>
+        <item name="colorOnSurface">@color/cosmic_on_surface</item>
+        <item name="colorOnSurfaceVariant">@color/cosmic_on_surface_variant</item>
+        <item name="colorSurfaceVariant">@color/cosmic_surface_variant</item>
+        <item name="colorSurfaceContainerLow">@color/cosmic_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/cosmic_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/cosmic_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/cosmic_surface_container_highest</item>
+        <item name="colorOnPrimary">@color/cosmic_on_primary</item>
+        <item name="colorOnSecondaryContainer">@color/cosmic_on_secondary_container</item>
+        <item name="colorOutline">@color/cosmic_outline</item>
+        <item name="colorOutlineVariant">@color/cosmic_outline_variant</item>
         <item name="android:statusBarColor">?android:colorBackground</item>
         <item name="android:navigationBarColor">?android:colorBackground</item>
     </style>

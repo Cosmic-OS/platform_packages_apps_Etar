@@ -237,10 +237,10 @@ public class AgendaByDayAdapter extends BaseAdapter {
 
             // Set the background of the view, it is grayed for day that are in the past and today
             if (row.mDay > mTodayJulianDay) {
-                agendaDayView.setBackgroundResource(DynamicThemeKt.getDrawableId(mContext, "agenda_item_bg_primary"));
+                agendaDayView.setBackgroundColor(DynamicThemeKt.getColor(mContext, "agenda_day_background"));
                 holder.grayed = false;
             } else {
-                agendaDayView.setBackgroundResource(DynamicThemeKt.getDrawableId(mContext, "agenda_item_bg_secondary"));
+                agendaDayView.setBackgroundColor(DynamicThemeKt.getColor(mContext, "agenda_day_background"));
                 holder.grayed = true;
             }
             return agendaDayView;
@@ -262,11 +262,11 @@ public class AgendaByDayAdapter extends BaseAdapter {
             // if event in the past or started already, un-bold the title and set the background
             if ((!allDay && row.mEventStartTimeMilli <= System.currentTimeMillis()) ||
                     (allDay && row.mDay <= mTodayJulianDay)) {
-                itemView.setBackgroundResource(DynamicThemeKt.getDrawableId(mContext, "agenda_item_bg_secondary"));
+                itemView.setBackgroundColor(DynamicThemeKt.getColor(mContext, "agenda_item_secondary"));
                 title.setTypeface(Typeface.DEFAULT);
                 holder.grayed = true;
             } else {
-                itemView.setBackgroundResource(DynamicThemeKt.getDrawableId(mContext, "agenda_item_bg_primary"));
+                itemView.setBackgroundColor(DynamicThemeKt.getColor(mContext, "agenda_item_primary"));
                 title.setTypeface(Typeface.DEFAULT_BOLD);
                 holder.grayed = false;
             }
