@@ -27,7 +27,7 @@ import android.widget.EditText
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.DialogFragment
 import com.android.calendar.persistence.CalendarRepository
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import app.cosmic.pages.GlassDialogBuilder
 import com.google.android.material.textfield.TextInputLayout
 import ws.xsoh.etar.R
 
@@ -56,7 +56,7 @@ class AddOfflineCalendarDialogFragment : DialogFragment() {
                 }
             })
 
-            val builder = MaterialAlertDialogBuilder(it).apply {
+            val builder = GlassDialogBuilder(it).apply {
                 setView(view)
                 setTitle(R.string.preferences_list_add_offline_title)
                 setMessage(R.string.preferences_list_add_offline_message)

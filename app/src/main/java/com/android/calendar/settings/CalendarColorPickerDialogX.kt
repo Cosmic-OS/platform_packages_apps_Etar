@@ -32,7 +32,7 @@ import com.android.calendar.Utils
 import com.android.calendar.colorpicker.ColorPickerDialog
 import com.android.calendar.colorpicker.OnColorSelectedListener
 import com.android.calendar.colorpicker.HsvColorComparator
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import app.cosmic.pages.GlassDialogBuilder
 import ws.xsoh.etar.R
 import java.util.ArrayList
 import java.util.Arrays
@@ -195,7 +195,7 @@ class CalendarColorPickerDialogX : ColorPickerDialog() {
     }
 
     private fun useDefaultColors() {
-        val warningDialog = MaterialAlertDialogBuilder(requireActivity())
+        val warningDialog = GlassDialogBuilder(requireActivity())
                 .setTitle(R.string.preferences_calendar_color_warning_title)
                 .setMessage(R.string.preferences_calendar_color_warning_message)
                 .setPositiveButton(R.string.preferences_calendar_color_warning_button) { dialogInterface, _ ->

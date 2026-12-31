@@ -37,7 +37,7 @@ import com.android.calendar.event.EditEventHelper;
 import com.android.calendar.persistence.CalendarRepository;
 import com.android.calendar.calendarcommon2.EventRecurrence;
 import com.android.calendar.calendarcommon2.Time;
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import app.cosmic.pages.GlassDialogBuilder;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -276,7 +276,7 @@ public class DeleteEventHelper {
             return;
         }
         if (TextUtils.isEmpty(rRule)) {
-            AlertDialog dialog = new MaterialAlertDialogBuilder(mContext)
+            AlertDialog dialog = new GlassDialogBuilder(mContext)
                     .setMessage(R.string.delete_this_event_title)
                     .setIconAttribute(android.R.attr.alertDialogIcon)
                     .setNegativeButton(android.R.string.cancel, null).create();
@@ -329,7 +329,7 @@ public class DeleteEventHelper {
             mWhichIndex = labelIndex;
             ArrayAdapter<String> adapter = new ArrayAdapter<String>(mContext,
                     android.R.layout.simple_list_item_single_choice, labelArray);
-            AlertDialog dialog = new MaterialAlertDialogBuilder(mContext)
+            AlertDialog dialog = new GlassDialogBuilder(mContext)
                     .setTitle(
                             mContext.getString(R.string.delete_recurring_event_title,model.mTitle))
                     .setIconAttribute(android.R.attr.alertDialogIcon)

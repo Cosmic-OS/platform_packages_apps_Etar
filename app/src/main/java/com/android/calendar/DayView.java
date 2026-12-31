@@ -84,7 +84,7 @@ import com.android.calendar.cosmic.CalendarLook;
 import com.android.calendar.settings.GeneralPreferences;
 import com.android.calendar.calendarcommon2.Time;
 import com.android.calendar.theme.DynamicThemeKt;
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import app.cosmic.pages.GlassDialogBuilder;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -5067,7 +5067,7 @@ public class DayView extends View implements View.OnCreateContextMenuListener,
             flags |= DateUtils.FORMAT_24HOUR;
         }
         mLongPressTitle = Utils.formatDateRange(mContext, time, time, flags);
-        new MaterialAlertDialogBuilder(mContext)
+        new GlassDialogBuilder(mContext)
                 .setTitle(mLongPressTitle)
                 .setItems(mLongPressItems, new DialogInterface.OnClickListener() {
                     @Override

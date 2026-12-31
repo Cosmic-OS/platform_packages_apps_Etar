@@ -23,7 +23,7 @@ import android.widget.Button;
 
 import androidx.appcompat.app.AlertDialog;
 
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import app.cosmic.pages.GlassDialogBuilder;
 
 import ws.xsoh.etar.R;
 
@@ -128,7 +128,7 @@ public class EditResponseHelper implements DialogInterface.OnClickListener, OnDi
         if (mDialogListener == null) {
             mDialogListener = this;
         }
-        AlertDialog dialog = new MaterialAlertDialogBuilder(mParent)
+        AlertDialog dialog = new GlassDialogBuilder(mParent)
                 .setTitle(R.string.change_response_title)
                 .setIconAttribute(android.R.attr.alertDialogIcon)
                 .setSingleChoiceItems(R.array.change_response_labels, whichEvents, mListListener)

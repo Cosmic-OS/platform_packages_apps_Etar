@@ -42,7 +42,7 @@ import com.android.calendar.icalendar.IcalExporter
 import com.android.calendar.icalendar.IcalendarUtils
 import com.android.calendar.icalendar.VCalendar
 import com.android.calendar.persistence.ICalendarRepository
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import app.cosmic.pages.GlassDialogBuilder
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -253,7 +253,7 @@ class CalendarPreferences : PreferenceFragmentCompat() {
             AuthenticatorInfo(label, icon, intent)
 
         } catch (e: PackageManager.NameNotFoundException) {
-            val errorDialog = MaterialAlertDialogBuilder(requireActivity())
+            val errorDialog = GlassDialogBuilder(requireActivity())
                 .setMessage("$e")
                 .create()
             errorDialog.show()
@@ -273,7 +273,7 @@ class CalendarPreferences : PreferenceFragmentCompat() {
     }
 
     private fun deleteCalendar() {
-        val warningDialog = MaterialAlertDialogBuilder(requireActivity())
+        val warningDialog = GlassDialogBuilder(requireActivity())
                 .setMessage(R.string.preferences_calendar_delete_message)
                 .setPositiveButton(R.string.preferences_calendar_delete_delete) { _, _ ->
                     calendarRepository.deleteLocalCalendar(account.name, calendarId)

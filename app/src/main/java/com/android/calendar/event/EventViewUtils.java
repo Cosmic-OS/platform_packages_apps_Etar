@@ -344,7 +344,7 @@ public class EventViewUtils {
             });
         }
 
-        dialogHolder[0] = new com.google.android.material.dialog.MaterialAlertDialogBuilder(activity)
+        dialogHolder[0] = new app.cosmic.pages.GlassDialogBuilder(activity)
                 .setTitle(R.string.reminders_label)
                 .setView(dialogView)
                 .setPositiveButton(android.R.string.ok, (dialog, which) -> {
@@ -417,7 +417,7 @@ public class EventViewUtils {
             }
         }
 
-        new com.google.android.material.dialog.MaterialAlertDialogBuilder(activity)
+        new app.cosmic.pages.GlassDialogBuilder(activity)
                 .setTitle(R.string.custom_reminder_title)
                 .setView(dialogView)
                 .setPositiveButton(android.R.string.ok, (dialog, which) -> {

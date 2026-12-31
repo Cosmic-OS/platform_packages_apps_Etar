@@ -46,7 +46,7 @@ import com.android.calendar.Utils;
 import com.android.calendar.settings.GeneralPreferences;
 import com.android.calendar.settings.SettingsActivity;
 import com.android.calendar.calendarcommon2.Time;
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import app.cosmic.pages.GlassDialogBuilder;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -136,7 +136,7 @@ public class CreateEventDialogFragment extends DialogFragment implements TextWat
             mDate.setText(mDateString);
         }
 
-        mAlertDialog = new MaterialAlertDialogBuilder(activity)
+        mAlertDialog = new GlassDialogBuilder(activity)
             .setTitle(R.string.new_event_dialog_label)
             .setView(view)
             .setPositiveButton(R.string.create_event_dialog_save,
@@ -236,7 +236,7 @@ public class CreateEventDialogFragment extends DialogFragment implements TextWat
             // will exit this activity without saving the event.
             final Activity activity = getActivity();
             dismiss();
-            MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(context);
+            GlassDialogBuilder builder = new GlassDialogBuilder(context);
             builder.setTitle(R.string.no_syncable_calendars)
                     .setIconAttribute(android.R.attr.alertDialogIcon)
                     .setMessage(R.string.no_calendars_found)

@@ -93,7 +93,7 @@ import com.android.calendar.timezonepicker.TimeZonePickerUtils;
 import com.google.android.material.datepicker.CalendarConstraints;
 import com.google.android.material.datepicker.MaterialDatePicker;
 import com.google.android.material.datepicker.MaterialPickerOnPositiveButtonClickListener;
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import app.cosmic.pages.GlassDialogBuilder;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.timepicker.MaterialTimePicker;
 import com.google.android.material.timepicker.TimeFormat;
@@ -1168,7 +1168,7 @@ public class EditEventView implements View.OnClickListener, DialogInterface.OnCa
             }
             // Create an error message for the user that, when clicked,
             // will exit this activity without saving the event.
-            MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(mActivity);
+            GlassDialogBuilder builder = new GlassDialogBuilder(mActivity);
             builder.setTitle(R.string.no_syncable_calendars)
                     .setIconAttribute(android.R.attr.alertDialogIcon)
                     .setMessage(R.string.no_calendars_found)

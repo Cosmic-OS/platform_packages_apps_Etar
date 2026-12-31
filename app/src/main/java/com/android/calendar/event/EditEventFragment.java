@@ -76,7 +76,7 @@ import com.android.calendar.Utils;
 import com.android.calendar.calendarcommon2.Time;
 import com.android.calendar.colorpicker.OnColorSelectedListener;
 import com.android.calendar.colorpicker.HsvColorComparator;
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import app.cosmic.pages.GlassDialogBuilder;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -507,7 +507,7 @@ public class EditEventFragment extends Fragment implements EventHandler, OnColor
                 mModifyDialog.dismiss();
                 mModifyDialog = null;
             }
-            mModifyDialog = new MaterialAlertDialogBuilder(mActivity)
+            mModifyDialog = new GlassDialogBuilder(mActivity)
                     .setTitle(R.string.edit_event_label)
                     .setItems(items, new OnClickListener() {
                         @Override
@@ -577,7 +577,7 @@ public class EditEventFragment extends Fragment implements EventHandler, OnColor
     }
 
     private void showDiscardConfirmAlert() {
-        new MaterialAlertDialogBuilder(getActivity())
+        new GlassDialogBuilder(getActivity())
                 .setMessage(R.string.discard_event_changes)
                 .setCancelable(true)
                 .setPositiveButton(R.string.discard, ((dialog, which) -> {

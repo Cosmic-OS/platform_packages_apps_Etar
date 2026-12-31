@@ -8,7 +8,7 @@ import android.content.Context;
 import android.content.DialogInterface;
 import android.os.Bundle;
 
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import app.cosmic.pages.GlassDialogBuilder;
 
 import ws.xsoh.etar.R;
 
@@ -36,7 +36,7 @@ public class CopyDialog extends DialogFragment implements DialogInterface.OnClic
         final Bundle args = getArguments();
         mText = args.getString(ARG_TEXT);
 
-        return new MaterialAlertDialogBuilder(getActivity())
+        return new GlassDialogBuilder(getActivity())
                 .setMessage(mText)
                 .setPositiveButton(R.string.chips_action_copy, this)
                 .setNegativeButton(R.string.chips_action_cancel, null)

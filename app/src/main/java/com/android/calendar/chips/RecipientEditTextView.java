@@ -91,7 +91,7 @@ import android.widget.PopupWindow;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import app.cosmic.pages.GlassDialogBuilder;
 
 import com.android.calendar.chips.DropdownChipLayouter.PermissionRequestDismissedListener;
 import com.android.calendar.chips.RecipientAlternatesAdapter.RecipientMatchCallback;
@@ -2009,7 +2009,7 @@ public class RecipientEditTextView extends AppCompatMultiAutoCompleteTextView im
 
     private void showWarningDialog(String warningText) {
         mCurrentWarningText = warningText;
-        new MaterialAlertDialogBuilder(RecipientEditTextView.this.getContext())
+        new GlassDialogBuilder(RecipientEditTextView.this.getContext())
                 .setTitle(mWarningTitle)
                 .setOnDismissListener(new DialogInterface.OnDismissListener() {
                     @Override
